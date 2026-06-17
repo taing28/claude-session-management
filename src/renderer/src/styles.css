@@ -1,0 +1,386 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #d4d4d4;
+  background: #1e1e1e;
+}
+
+.muted {
+  color: #7d7d7d;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+  height: 100%;
+  background: #252526;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid #333;
+}
+
+.sidebar-header .title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+  color: #9d9d9d;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.scan-root {
+  margin-top: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button {
+  background: #3a3d41;
+  color: #e6e6e6;
+  border: 1px solid #4a4d51;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4a4d51;
+}
+
+button.danger:hover {
+  background: #6a2c2c;
+  border-color: #8a3a3a;
+}
+
+.project-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.empty {
+  padding: 14px 12px;
+}
+
+.project {
+  margin-bottom: 4px;
+}
+
+.project-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+}
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.project-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.branch {
+  font-weight: 400;
+  font-size: 11px;
+  color: #57a64a;
+  white-space: nowrap;
+}
+
+.project-flags {
+  font-family: Menlo, Monaco, monospace;
+  font-size: 11px;
+  color: #c08a3e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.project-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0.45;
+  flex: 0 0 auto;
+}
+
+.project-row:hover .project-actions {
+  opacity: 1;
+}
+
+.project-actions button {
+  padding: 0 6px;
+  line-height: 18px;
+}
+
+.session,
+.no-session {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 22px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 1px 6px;
+}
+
+.session:hover {
+  background: #2a2d2e;
+}
+
+.session.active {
+  background: #094771;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  flex: 0 0 auto;
+}
+
+.dot.on {
+  background: #4ec94e;
+  box-shadow: 0 0 4px #4ec94e;
+}
+
+.session-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session .close {
+  opacity: 0;
+  padding: 0 5px;
+  background: transparent;
+  border: none;
+}
+
+.session:hover .close {
+  opacity: 1;
+}
+
+.no-session {
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* ---------- Main / terminal ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main-header {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid #333;
+  background: #2d2d2d;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.main-header .sep {
+  margin: 0 6px;
+  color: #666;
+}
+
+.terminal-host {
+  flex: 1;
+  position: relative;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+
+.term-instance {
+  position: absolute;
+  inset: 0;
+  padding: 4px 6px;
+}
+
+.term-instance .xterm {
+  height: 100%;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.placeholder h2 {
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.placeholder p {
+  margin: 4px 0;
+}
+
+/* ---------- Flags editor modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  width: 560px;
+  max-width: calc(100vw - 48px);
+  background: #2a2d2e;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.modal-path {
+  font-size: 11px;
+  margin-bottom: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-label {
+  display: block;
+  font-size: 12px;
+  color: #b5b5b5;
+  margin-bottom: 6px;
+}
+
+.modal code,
+.project-flags code {
+  font-family: Menlo, Monaco, monospace;
+}
+
+.modal-input {
+  width: 100%;
+  background: #1e1e1e;
+  border: 1px solid #4a4d51;
+  border-radius: 5px;
+  color: #e6e6e6;
+  font-family: Menlo, Monaco, monospace;
+  font-size: 13px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: #0a84ff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.chip {
+  background: #353a3f;
+  border: 1px solid #4a4d51;
+  font-family: Menlo, Monaco, monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.chip.clear {
+  color: #e08a8a;
+  border-color: #6a3a3a;
+}
+
+.modal-preview {
+  background: #1e1e1e;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.modal-preview code {
+  color: #4ec9b0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-actions .primary {
+  background: #0a84ff;
+  border-color: #0a84ff;
+  color: #fff;
+}
+
+.modal-actions .primary:hover {
+  background: #0a74e0;
+}
